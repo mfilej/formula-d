@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formula D – Advanced Rules (English)</title>
+<meta name="theme-color" content="#1d1b4f">
+<style>
+  :root {
+    --ink: #1c1c28; --muted: #5b5d70; --bg: #f6f5fb; --card: #fff;
+    --brand: #3b2f8f; --brand2: #6a3fb5; --red: #d3242c; --line: #e2e0ee;
+    --note: #fff7e0; --noteb: #e8c45c; --diag: #eef1fb; --diagb: #9aa7d8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e9e8f2; --muted: #a9aac0; --bg: #14131f; --card: #1d1c2c;
+      --brand: #a99bff; --brand2: #c3a6ff; --red: #ff6b6b; --line: #33314a;
+      --note: #2d2715; --noteb: #8a7330; --diag: #1d2238; --diagb: #4d5a90; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: var(--bg); }
+  header.top { background: linear-gradient(135deg, #1d1b4f, #3b2f8f 60%, #d3242c);
+    color: #fff; padding: 28px 18px 22px; }
+  header.top h1 { margin: 0; font-size: 1.9rem; letter-spacing: .02em; }
+  header.top p { margin: 6px 0 0; opacity: .9; font-size: .95rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    margin: 18px 0; padding: 4px 14px; }
+  nav.toc summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+  nav.toc ol { margin: 0 0 12px; padding-left: 1.3em; }
+  nav.toc li { margin: 4px 0; }
+  nav.toc ol ol { padding-left: 1.1em; font-size: .95em; }
+  a { color: var(--brand); }
+  .part { margin-top: 40px; }
+  .part > h2 { font-size: 1.15rem; text-transform: uppercase; letter-spacing: .08em;
+    color: #fff; background: linear-gradient(90deg, var(--brand), var(--brand2));
+    padding: 10px 14px; border-radius: 10px; margin: 0 0 8px; }
+  h3 { font-size: 1.3rem; margin: 30px 0 8px; padding-left: 12px; border-left: 5px solid var(--red); }
+  h4 { font-size: 1.08rem; margin: 22px 0 6px; color: var(--brand); }
+  p { margin: 10px 0; }
+  ul { padding-left: 1.3em; } li { margin: 4px 0; }
+  .lead { font-weight: 600; font-size: 1.05rem; }
+  .rule { font-style: italic; color: var(--brand); font-weight: 600; }
+  .ex { font-style: italic; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95rem;
+    background: var(--card); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { background: var(--diag); font-weight: 700; }
+  td.n, th.n { text-align: center; }
+  .scroll { overflow-x: auto; }
+  .diagram { background: var(--diag); border-left: 4px solid var(--diagb); border-radius: 8px;
+    padding: 9px 12px; margin: 14px 0; font-size: .92rem; color: var(--muted); }
+  .diagram::before { content: "Diagram in the original"; display: block; font-weight: 700;
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+  .tn { background: var(--note); border-left: 4px solid var(--noteb); border-radius: 8px;
+    padding: 9px 12px; margin: 14px 0; font-size: .92rem; }
+  .tn::before { content: "Translator's note"; display: block; font-weight: 700;
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+  .driver { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; margin: 14px 0; }
+  .driver h4 { margin: 0 0 8px; }
+  .driver table { margin: 0 0 10px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 10px; }
+  .stats div { background: var(--diag); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: .82rem; }
+  .stats b { display: block; font-size: 1.15rem; }
+  .ability b { color: var(--red); }
+  footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line);
+    margin-top: 40px; padding-top: 14px; }
+  .totop { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom));
+    background: var(--brand); color: #fff; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; font-size: 1.3rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  @media (min-width: 700px) { body { font-size: 18px; } .stats { grid-template-columns: repeat(6, 1fr); } }
+</style>
+</head>
+<body id="top">
+<header class="top">
+  <h1>Formula D</h1>
+  <p>Advanced rules, optional rules and street races. English translation of the German rulebook.</p>
+</header>
+<main>
+
+<nav class="toc">
+<details open>
+<summary>Contents</summary>
+<ol>
+  <li><a href="#advanced">Advanced rules</a>
+    <ol>
+      <li><a href="#goal">Object of the game</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#basics">Basic principles</a></li>
+      <li><a href="#setup">Setting up</a></li>
+      <li><a href="#overshoot">Overshooting a curve</a></li>
+      <li><a href="#braking">Braking</a></li>
+      <li><a href="#downshift">Downshifting</a></li>
+      <li><a href="#collision">Collision</a></li>
+      <li><a href="#engine">Engine damage</a></li>
+      <li><a href="#debris">Damage and suspension</a></li>
+      <li><a href="#slipstream">Slipstream</a></li>
+      <li><a href="#pit">Pit stop</a></li>
+      <li><a href="#finish">Finish</a></li>
+    </ol></li>
+  <li><a href="#optional">Optional rules</a>
+    <ol>
+      <li><a href="#custom">Building your own car</a></li>
+      <li><a href="#qualifying">Qualifying lap with a stopwatch</a></li>
+      <li><a href="#threelaps">Three-lap race</a></li>
+      <li><a href="#weather">Weather</a></li>
+      <li><a href="#teams">Team race</a></li>
+    </ol></li>
+  <li><a href="#street">Street racing</a>
+    <ol>
+      <li><a href="#street-components">Components</a></li>
+      <li><a href="#street-drivers">The drivers</a></li>
+      <li><a href="#street-cars">The cars</a></li>
+      <li><a href="#street-track">The track</a></li>
+      <li><a href="#drivers">Driver profiles</a></li>
+    </ol></li>
+</ol>
+</details>
+</nav>
+
+<!-- ===================== ADVANCED RULES ===================== -->
+<section class="part" id="advanced">
+<h2>Advanced rules</h2>
+<p class="lead">Play several games with the basic rules first, before reading the following long version of the rules.</p>
+
+<h3 id="goal">Object of the game</h3>
+<p>FORMULA D is a car racing game. The object is to win a race (over one lap) by being the first to cross the finish line. To do that, you have to take all kinds of risks and anticipate what will happen during the race. Players need to work out a strategy, but they must also trust their luck, follow the rules and always keep an eye on the technical condition of their car.</p>
+<div class="tn">The German text says "over one lap" here, but the <a href="#finish">Finish</a> section says the winner is the first to cross the line "after two laps". Both are translated as written.</div>
+
+<h3 id="components">Components</h3>
+<p>A game with the advanced rules uses the following components:</p>
+<ul>
+  <li>1 game board with the Monaco circuit</li>
+  <li>6 dice, one for each of the car's 6 gears</li>
+  <li>1 black die, used to determine damage to the cars and other unexpected events</li>
+  <li>1 rulebook with the complete rules</li>
+  <li>10 Formula 1 cars in 5 colors, representing 5 different racing teams</li>
+  <li>10 dashboards</li>
+  <li>10 gear shifters</li>
+  <li>10 driver sheets (Formula 1 side up)</li>
+  <li>60 wear point (WP) markers for the cars</li>
+  <li>20 damage markers</li>
+</ul>
+<div class="diagram">The dashboard with the cardboard insert placed on it for the advanced game. Labeled: Tires WP, Brakes WP, Gearbox WP, Body WP, Engine WP, Suspension WP, the gear shifter, and the markers that track the wear points of each area of the car. Next to it, the car sheet (city street circuits on the back).</div>
+
+<h3 id="basics">Basic principles</h3>
+
+<h4 id="gears">The gears</h4>
+<p>The cars have 6 gears. Each gear has its own die. The numbers on the faces of each die tell you how many spaces the car moves. The higher the gear the player chooses, the faster and farther the matching die takes them (see the movement table below). When accelerating, you may not skip a gear (for example, going straight from 1st to 3rd gear). When braking, you may skip 1, 2 or 3 gears when downshifting (for example, from 6th to 4th gear or from 4th to 1st gear), but this carries a penalty (see <a href="#downshift">Downshifting</a>).</p>
+<div class="scroll"><table>
+  <tr><th>Gear</th><th>Die</th><th>Movement (spaces)</th></tr>
+  <tr><td>1st</td><td>yellow (4-sided)</td><td>1 to 2</td></tr>
+  <tr><td>2nd</td><td>orange (6-sided)</td><td>2 to 4</td></tr>
+  <tr><td>3rd</td><td>red (8-sided)</td><td>4 to 8</td></tr>
+  <tr><td>4th</td><td>green (12-sided)</td><td>7 to 12</td></tr>
+  <tr><td>5th</td><td>purple (20-sided)</td><td>11 to 20</td></tr>
+  <tr><td>6th</td><td>blue (30-sided)</td><td>21 to 30</td></tr>
+</table></div>
+<div class="tn">The original table shows each gear's die as a colored icon; the colors and shapes are described here in words.</div>
+<p><strong>Note:</strong> When you roll the pyramid-shaped die, use the number at the top.</p>
+
+<h4 id="driving">Driving</h4>
+<p>As in real life, the car starts in 1st gear. It then shifts into 2nd gear, and so on up to 6th gear, to get ahead as fast as possible. On your turn, do the following: announce which gear you choose, set the gear shifter on your dashboard to match, and then roll the die for that speed. Then move your car forward the number of spaces shown on the die. At the end of its movement the car has made a "stop". This term matters most in curves (see <a href="#curves">Rules of the road in curves</a>).</p>
+<p><strong>Turn order:</strong> In each round, players take their turns in the order given by the positions of their cars on the track. <span class="ex">Example: During one round, car A overtakes car B, which was in first position. In the next round, car A is now in first position and therefore moves before car B.</span></p>
+<div class="diagram">Car A moves before car B (A is further ahead on the track).</div>
+<p><strong>Same position:</strong> If two cars are level on the track, the one in the higher gear moves first.</p>
+<div class="diagram">Car A is in 3rd gear while car B is in 2nd gear, so car A moves before car B.</div>
+<p>If both cars are in the same gear, the one on the inside line of the next (or current) curve moves first.</p>
+<div class="diagram">Cars A and B are both in 3rd gear. Car A moves before car B.</div>
+
+<h4 id="road">Rules of the road</h4>
+<p>The cars drive in the lanes of the track. In curves they must follow different rules than on straights. Jumping over other cars is always forbidden: you must drive around them. Driving backwards is also not allowed.</p>
+
+<h4 id="curves">Rules of the road in curves</h4>
+<p>To get through a curve, or several curves in a row, a car must make the minimum number of stops shown in the yellow box inside the curve. As soon as the required stop or stops have been made, the car can leave the curve normally in the next round. To take a curve better, drivers should look at the space counts: the number in the green box refers to the longest route, the number in the red box to the shortest.</p>
+<div class="diagram">The red-and-white markings show the curve or chicane. Red lines show the start and end of the red-and-white markings for each of the three lanes. Arrows show the only ways a car may move in and before the curves. (Example curve: La Rascasse, 2 stops.)</div>
+
+<h4 id="straights">Rules of the road on straights</h4>
+<p>The sections of track between two curves are called straights. On a straight, cars may need several rounds before they reach the next curve.</p>
+<div class="diagram">OKAY! While moving along a straight, a car can move over at most two lanes.</div>
+<div class="diagram">FORBIDDEN! Weaving is not allowed on a straight. A car may not pull out of a lane and return to its starting lane during the same move.</div>
+<div class="diagram">OKAY! Weaving is allowed when overtaking another car.</div>
+<p><strong>Important:</strong> A move must always be made along the route with the fewest possible spaces.</p>
+
+<h4 id="wp">Wear points (WP)</h4>
+<p>Wear points show how well the car can stay on the track and withstand events during the race. Each car starts the game with a set number of WP, divided among six categories. In the advanced game, the points are distributed as follows:</p>
+<div class="scroll"><table>
+  <tr><th>Category</th><th class="n">WP</th></tr>
+  <tr><td>Tires</td><td class="n">6</td></tr>
+  <tr><td>Brakes</td><td class="n">3</td></tr>
+  <tr><td>Gearbox</td><td class="n">3</td></tr>
+  <tr><td>Body</td><td class="n">3</td></tr>
+  <tr><td>Engine</td><td class="n">3</td></tr>
+  <tr><td>Suspension</td><td class="n">2</td></tr>
+</table></div>
+
+<h3 id="setup">Setting up</h3>
+<p>The race takes place on the Monaco circuit. Lay out both halves of the board next to each other on the table. Each player takes a car, a driver sheet, a dashboard and a gear shifter. The current gear is marked on the dashboard with a playing piece (the "gear shifter").</p>
+<p>Each player places one marker next to each area of their car, at the positions given on the driver sheet.</p>
+<div class="diagram">In the advanced game, the special wear points (WP) and the gear shifter are the only areas of the dashboard used. Labeled: gears, gear shifter, and the rows Tires WP, Brakes WP, Gearbox WP, Body WP, Engine WP, Suspension WP. These WP are only used in the advanced game.</div>
+
+<h4 id="grid">The starting grid</h4>
+<p>Each player rolls the black die to determine their car's starting position. Whoever rolls the highest number places their car in first position (pole position). The other cars follow in descending order of their rolls. (On a tie, the players involved roll again.)</p>
+
+<h4 id="start">The start</h4>
+<p>Before shifting into first gear, each player rolls the black die to see how well they start.</p>
+<ul>
+  <li><strong>Roll of 1: bad start.</strong> The player has stalled their engine. They cannot shift into 1st gear and so stay where they are. They must wait until the next round and can then start in 1st gear without rolling the black die again.</li>
+  <li><strong>Roll of 2 to 19: normal start.</strong> The player starts normally. They roll the 1st-gear die and move their car forward by the result.</li>
+  <li><strong>Roll of 20: dream start!</strong> The player gets an outstanding start. They immediately move their car 4 spaces forward, even though they have only shifted into 1st gear. The car may move over one or two lanes to avoid other cars. In the next round, the driver may shift into 2nd gear.</li>
+</ul>
+
+<h3 id="overshoot">Overshooting a curve</h3>
+<p>If a car ends its move past the end of a curve without having made the required number of stops, it "flies out" of the curve (overshoots it). The car loses one Tires WP for each space it moved past the curve.</p>
+<div class="diagram">The car loses 3 Tires WP.</div>
+<ul>
+  <li><strong>Curve with 2 stops:</strong> If the car has made no stop, it is automatically eliminated from the race.</li>
+  <li><strong>Curve with 3 stops:</strong> If the car has made no stop or only one stop, it is automatically eliminated from the race.</li>
+</ul>
+<p>When leaving a curve, the car may not change lanes; it must continue in the same lane. If the move ends in another curve, this stop does not count for the new curve. If the car is blocked by another car, it cannot drive around it and must brake.</p>
+<p>If a car loses its last Tires WP when it overshoots a curve, it spins once around its own axis. The car is placed facing against the direction of travel on the space where it ended its move. In the next round, it must be turned back the right way and continues in 1st gear. If it overshoots a curve again later, it spins around once more. If the car goes more than one space past the curve, it is out of the race.</p>
+<p class="rule">If a car loses more Tires WP than it has, it is eliminated from the race.</p>
+
+<h3 id="braking">Braking</h3>
+<p>A player can use their Brakes WP at any time so that they do not have to move their car the full total shown on the die. This lets them, for example, avoid losing Tires WP when they would otherwise overshoot a curve.</p>
+<div class="diagram">The car must move 3 spaces. The driver decides to move only one space forward so as not to overshoot the difficult curve. As a result the car loses 2 Brakes WP.</div>
+<p>A car may be blocked by one or more other cars and be unable to drive around them. After the driver has moved their car as far forward as possible, they count how many more spaces they would have had to move if they had not been blocked. The table below shows how many Brakes WP and Tires WP the car loses for this.</p>
+<div class="scroll"><table>
+  <tr><th>Spaces still to move</th><th class="n">Brakes WP</th><th class="n">Tires WP</th></tr>
+  <tr><td>1</td><td class="n">1</td><td class="n">0</td></tr>
+  <tr><td>2</td><td class="n">2</td><td class="n">0</td></tr>
+  <tr><td>3</td><td class="n">3</td><td class="n">0</td></tr>
+  <tr><td>4</td><td class="n">3</td><td class="n">1</td></tr>
+  <tr><td>5</td><td class="n">3</td><td class="n">2</td></tr>
+  <tr><td>6</td><td class="n">3</td><td class="n">3</td></tr>
+  <tr><td>7</td><td class="n" colspan="2">The car is eliminated from the race.</td></tr>
+</table></div>
+<p>If a car no longer has enough Brakes WP and Tires WP to brake before a blockage, it is eliminated from the race.</p>
+
+<h3 id="downshift">Downshifting</h3>
+<p>When downshifting, a driver can skip 1, 2 or 3 gears, but this costs a set number of Brakes WP, Engine WP and Gearbox WP. The table below shows the wear suffered. Important: you cannot skip 4 gears (from 6th to 1st gear).</p>
+<div class="tn">The bottom edge of this page is cut off in the scan. The first sentence above is reconstructed from the visible words and the text that continues on the next page.</div>
+<div class="scroll"><table>
+  <tr><th>Gears skipped</th><th class="n">Gearbox WP</th><th class="n">Brakes WP</th><th class="n">Engine WP</th></tr>
+  <tr><td>1 gear</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>2 gears</td><td class="n">1</td><td class="n">1</td><td class="n">0</td></tr>
+  <tr><td>3 gears</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+</table></div>
+<p class="rule">If a car has no Gearbox WP left, the driver may only downshift one gear at a time for the rest of the game.</p>
+
+<h3 id="collision">Collision</h3>
+<p>If a car ends its move on a space next to or behind one or more other cars, there is a risk of collision. Each player involved rolls the black die to see whether they collide with the other car. If a player rolls a 1, their car loses 1 Body WP.</p>
+<p class="rule">If a car loses its last Body WP, it is eliminated from the race.</p>
+<div class="diagram">The driver of car A creates a collision risk with cars B, C and D. This is resolved as follows: the players of cars B, C and D each roll the black die once to see whether they collide with car A. Then the driver of car A rolls the black die three times, once each for cars B, C and D, to see whether they crash into them.</div>
+<div class="tn">The last line of this caption is partly cut off in the scan; its end is reconstructed.</div>
+
+<h3 id="engine">Engine damage</h3>
+<p>If a player in 5th gear rolls a 20, or in 6th gear may move 30 spaces, their engine is under heavy strain. After the car has moved, the driver must therefore roll the black die to see whether the engine has withstood this load. All players who are in 5th or 6th gear at that moment must also roll the black die. On a roll of 1 to 4, that car loses 1 Engine WP.</p>
+<p class="rule">If a car loses its last Engine WP, it is eliminated from the race.</p>
+
+<h3 id="debris">Damage and suspension</h3>
+<p>Each time a car loses a Body WP or Engine WP, a damage marker is placed on the space where the car ended its move. The same applies when a car is eliminated from the race for any reason. From then on, these spaces count as "dangerous".</p>
+<p>If a car drives over or stops on such a space, the driver must roll the black die. On a roll of 1 to 4, the car loses one Suspension WP. Dangerous spaces can be avoided by pulling out into another lane.</p>
+<p class="rule">If a car loses its last Suspension WP, it is eliminated from the race.</p>
+
+<h3 id="slipstream">Slipstream</h3>
+<p>When a car drives in the draft of another car, this is called slipstreaming.</p>
+<p>Slipstreaming takes effect for the two cars involved from 4th gear upward. The following car must also be going faster than, or as fast as, the other car.</p>
+<p>To benefit from the slipstream after its move, a car must stop directly behind another car. From that position it can add 3 spaces to its move. The driver can use these 3 spaces in the following ways:</p>
+<ul>
+  <li>Pull out one lane, overtake the car in front and return to the original lane.</li>
+  <li>Pull out one lane and drive two spaces straight ahead.</li>
+  <li>Pull out two lanes and drive one space straight ahead.</li>
+</ul>
+<p>In any case, all three spaces must be used in full. (However, the driver can spend Brakes WP to reduce the number of spaces.)</p>
+<p>If the slipstream move brings the car up behind another car, it can slipstream again (and so on). If a car enters a curve through slipstreaming, it loses one Brakes WP (without reducing the number of spaces).</p>
+<p>In a curve, a car that is slipstreaming must follow the normal rules of the road (for example, it must move along the arrows).</p>
+<p>You may not brake in order to get into another car's slipstream.</p>
+<p>Slipstreaming is optional!</p>
+
+<h3 id="pit">Pit stop</h3>
+<p>At the end of the first lap, a player can decide to drive their car into their pit to get back all the Tires WP they have lost. There is no speed limit for entering the pit lane. You also do not need to roll the exact number to reach your own pit space.</p>
+<div class="diagram">The pit of the green car and the green car's entry/exit area. Cars must use the single lane that leads there. A pit can only be entered and left over the two spaces marked with two arrows.</div>
+<p>To enter the pit, it is enough to roll at least the number of spaces still to go with the die for your chosen gear. As soon as the car has arrived in the pit, it gets back all its Tires WP. The player now rolls the black die to see how fast their mechanics work.</p>
+<ul>
+  <li><strong>Roll of 1 to 10: fast pit stop.</strong> The player divides the number on the black die by two (rounding up if needed). The result is the number of spaces the car immediately moves in 4th gear when leaving the pit.</li>
+  <li><strong>Roll of 11 to 20: slow pit stop.</strong> The car stays in the pit until the next round. Then the car continues in 4th gear (or a lower gear).</li>
+</ul>
+<p>The rules for downshifting, collision, braking and engine damage do not apply in the pit lane. You also cannot overtake other cars there, because the lane is too narrow. Whatever gear you choose, and without any effect on WP, you simply have to wait patiently on the space behind the car in front. Cars on the track between the entry and exit of the pit lane move before the cars waiting in the pit lane.</p>
+
+<h3 id="finish">Finish</h3>
+<p>The player whose car crosses the finish line first (after two laps) wins. To determine the full ranking, the race only ends when all cars have crossed the finish line.</p>
+</section>
+
+<!-- ===================== OPTIONAL RULES ===================== -->
+<section class="part" id="optional">
+<h2>Optional rules</h2>
+<p>Each of the following rules can be used independently of the others.</p>
+
+<h3 id="custom">Building your own car</h3>
+<p>Each player can distribute their 20 WP among the six areas of their car however they like, within these limits:</p>
+<div class="scroll"><table>
+  <tr><th>Category</th><th>Allowed WP</th></tr>
+  <tr><td>Tires</td><td>1 to 14</td></tr>
+  <tr><td>Brakes</td><td>1 to 7</td></tr>
+  <tr><td>Gearbox</td><td>1 to 7</td></tr>
+  <tr><td>Body</td><td>1 to 7</td></tr>
+  <tr><td>Engine</td><td>1 to 7</td></tr>
+  <tr><td>Suspension</td><td>1 to 7</td></tr>
+</table></div>
+
+<h3 id="qualifying">Qualifying lap with a stopwatch</h3>
+<p>To set the starting positions, each player in turn drives a qualifying lap against a stopwatch. During qualifying the rules for movement and the rules of the road apply unchanged, but WP are not counted. Only overshooting a curve is penalized (see below).</p>
+<ul>
+  <li>One player is named referee and gets paper, a pen and a stopwatch.</li>
+  <li>The player who wants to drive their qualifying lap places their car before the starting line in the middle lane.</li>
+  <li>Before the player rolls the die for 1st gear, the referee starts the stopwatch.</li>
+  <li>The referee then counts the number of die rolls the driver needs to complete a lap. As soon as the car crosses the finish line, the stopwatch is stopped.</li>
+  <li>The referee notes the exact time shown on the stopwatch and adds one die roll for each full minute the player needed to drive the lap.</li>
+  <li>They also add one die roll for each space the car overshot a curve.</li>
+</ul>
+<div class="diagram">Car A is ready for its qualifying lap (in the middle lane before the starting line).</div>
+<p><strong>Important:</strong> In curves that require two or three stops, the driver's qualifying lap is over if they make no stop at all. They then start the race from the last starting position.</p>
+<p>Then the starting order of the cars is determined: the car that completed its qualifying lap in the fewest die rolls takes first position. The other cars follow in descending order of their number of die rolls. If two drivers needed the same number of rolls, the stopwatch decides: the faster player gets the better starting position.</p>
+<div class="diagram">Example grid: Car A needed 18 die rolls for its lap, played for 4 minutes 23 seconds and overshot a curve by two spaces; it is on pole position. Car B needed 17 die rolls, played for 7 minutes and overshot a curve by three spaces; it is in second position. Car C needed 19 die rolls, played for 8 minutes 16 seconds and did not overshoot any curve; it starts behind car B because of the total time it took for its qualifying lap. Car D made no stop at all in a curve with two required stops, so it starts from last position whatever happens.</div>
+
+<h3 id="threelaps">Three-lap race</h3>
+<p>The first car to cross the finish line after three laps wins the race. Two pit stops are allowed during the game.</p>
+
+<h3 id="weather">Weather</h3>
+<p>Every Formula D circuit has a weather chart, available to all players before the game starts, so they know the weather conditions during the race and the practice sessions.</p>
+<p>If you use the weather rules, it is strongly recommended that you also use the rules for choosing tires.</p>
+<p>Before the qualifying laps begin, roll the black die and check the weather chart:</p>
+<ul>
+  <li><strong>Sunny:</strong> no effect on the drivers.</li>
+  <li><strong>Changeable:</strong> the clouds look threatening but have no effect on qualifying.</li>
+  <li><strong>Rain:</strong> all players' qualifying laps take place in the rain (see below).</li>
+</ul>
+<p>Before the actual race begins, roll the black die again and check the weather chart:</p>
+<ul>
+  <li><strong>Sunny:</strong> no problem.</li>
+  <li><strong>Changeable:</strong> at the start of the race the sky is overcast, but it is not raining. This can change during the race, though. Whenever a player in 5th gear rolls a 20, or in 6th gear may move 30 spaces, they must roll the black die and check the weather chart:
+    <ul>
+      <li>If the result is "Sunny", the weather moves up one row.</li>
+      <li>If the result is "Rain", the weather moves down one row.</li>
+      <li>If the result is "Changeable", the weather stays the same.</li>
+    </ul>
+  </li>
+</ul>
+<div class="scroll"><table>
+  <tr><th>Weather</th><th>Effect on the race</th></tr>
+  <tr><td>Sunny</td><td>none (cannot change)</td></tr>
+  <tr><td>Changeable</td><td>none</td></tr>
+  <tr><td>Rain, changeable</td><td>rain</td></tr>
+  <tr><td>Rain</td><td>rain (cannot change)</td></tr>
+</table></div>
+<ul>
+  <li><strong>Rain:</strong> the whole race takes place in the rain.</li>
+</ul>
+<div class="diagram">The Monaco weather chart: 1–7 rain, 8–12 changeable, 13–20 sunny. Example: the weather is changeable and a player rolls a 20 in 5th gear. They roll the black die and get "Rain". The weather moves down one row, so "Rain, changeable" now applies (it starts to rain). Later in the game, another roll of the black die moves the weather up one row: it is changeable again and the rain stops.</div>
+
+<h4 id="rain">Effects of rain</h4>
+<ul>
+  <li><strong>Collision:</strong> a crash happens on a roll of 1 or 2 (instead of only on a 1, as in sunny weather).</li>
+  <li><strong>Engine damage:</strong> happens on a roll of 1 to 3 (instead of 1 to 4, as in sunny weather).</li>
+  <li><strong>Suspension:</strong> the car loses a Suspension WP on a roll of 1 to 5 (instead of 1 to 4, as in sunny weather).</li>
+</ul>
+
+<h4 id="tires">Choosing tires</h4>
+<p>Tire choice is decisive both in qualifying and during the race. Once the weather has been determined, each player can fit their car with special tires (see below). You can also change tires between the qualifying lap and the race.</p>
+<ul>
+  <li><strong>Hard tires:</strong> recommended in sunny weather, but useless in the rain.
+    <ul>
+      <li>If the weather is sunny or changeable, the rules apply unchanged.</li>
+      <li>If it rains, the car moves three extra spaces if at least one space of its move lies within the limits of a curve.</li>
+    </ul></li>
+  <li><strong>Soft tires:</strong> highly recommended when it is not raining, but unsuitable or even a disadvantage in the rain.
+    <ul>
+      <li>If the weather is changeable or sunny, the car can move one extra space on every move during qualifying or race laps. This extra move is optional. If a car overshoots a curve, however, the penalty (Tires WP lost) is doubled. If a driver does not change tires at the pit stop after the first lap, they lose the bonus. If a driver has not changed tires at a pit stop by the end of the second lap, the penalties for overshooting a curve are tripled.</li>
+      <li>If it rains, the car moves three spaces further on every move during qualifying and the first two race laps, as long as at least one space of the move lies within the limits of a curve. If a driver has not changed tires at a pit stop before the start of the third lap, the penalties for overshooting a curve are tripled.</li>
+    </ul>
+    <p>If the driver chooses soft tires, a damage marker is placed on the driver sheet with the "sun" side up.</p></li>
+  <li><strong>Rain tires:</strong> recommended in the rain, but very sensitive in all other cases.
+    <ul>
+      <li>If the weather is changeable or sunny, the penalties for overshooting a curve (Tires WP lost) are doubled during qualifying and the first two race laps. If a driver has not changed tires before the third lap, the penalties are tripled.</li>
+      <li>If it rains, the car moves one space further on every move, as long as at least one space of the move lies within the limits of a curve.</li>
+    </ul>
+    <p>If the driver chooses rain tires, a damage marker is placed on the driver sheet with the "rain" side up.</p></li>
+</ul>
+
+<h4 id="pitstops">Pit stops</h4>
+<p>Your pit has 2 WP available that can be used during the race to recover lost WP (except Tires WP). Each time a driver makes a pit stop, they choose between two options:</p>
+<ul>
+  <li><strong>Tire pit stop:</strong> as in the advanced rules, except that the driver can change the type of tires with each tire change.</li>
+  <li><strong>Technical pit stop:</strong> the driver can change tires (see above) and also recover up to two WP in one or two areas (except tires). This "stock" of 2 WP lasts for the whole race, even if the race runs over more than two laps. In the next round the car restarts in 4th gear at most.</li>
+</ul>
+<p>A car on soft tires does not get the one-extra-space bonus when it leaves the pit lane.</p>
+
+<h3 id="teams">Team race</h3>
+<p>These rules suit a large group with an even number of players. The players form racing teams of two players each; each color is one team. Apart from the following two exceptions, the rules are unchanged:</p>
+<ul>
+  <li><strong>Pit stop:</strong> each team has 4 WP to repair its cars. The two players must decide together how to use them.</li>
+  <li><strong>Victory on points:</strong> in a team race, the first car across the finish line does not necessarily win the race. Each car scores a number of victory points. The team with the most points in total wins the race.</li>
+</ul>
+<div class="scroll"><table>
+  <tr><th>Place</th><th class="n">Points</th></tr>
+  <tr><td>1st</td><td class="n">10</td></tr>
+  <tr><td>2nd</td><td class="n">8</td></tr>
+  <tr><td>3rd</td><td class="n">6</td></tr>
+  <tr><td>4th</td><td class="n">5</td></tr>
+  <tr><td>5th</td><td class="n">4</td></tr>
+  <tr><td>6th</td><td class="n">3</td></tr>
+  <tr><td>7th</td><td class="n">2</td></tr>
+  <tr><td>8th</td><td class="n">1</td></tr>
+  <tr><td>9th and 10th</td><td class="n">0</td></tr>
+</table></div>
+</section>
+
+<!-- ===================== STREET RACING ===================== -->
+<section class="part" id="street">
+<h2>Street racing</h2>
+<p>One of the big innovations of this new edition of Formula D is the option to use the second circuit (on the back of "Monaco") for exciting street races. These use the long version of the rules with a few small changes, listed below. It is also a good idea to include the optional weather rules. Otherwise, Julien Marcellin and his car should not take part.</p>
+
+<h3 id="street-components">Components</h3>
+<p>Street racing uses the following components:</p>
+<ul>
+  <li>1 game board for a street race</li>
+  <li>6 dice whose colors match the car's 6 gears</li>
+  <li>1 black die to determine mechanical damage to the car or unexpected events</li>
+  <li>1 rulebook with the long version of the rules</li>
+  <li>10 GT cars</li>
+  <li>10 dashboards</li>
+  <li>10 gear shifters</li>
+  <li>10 driver sheets (GT side)</li>
+  <li>60 wear point (WP) markers for the cars</li>
+  <li>20 damage markers</li>
+</ul>
+<div class="diagram">For street races in the cities, the cardboard insert is placed on the plastic dashboard as shown. Labeled: Tires WP, Brakes WP, Gearbox WP, Body WP, Engine WP, Suspension WP, the gear shifter, and the markers for each area's wear points. Next to it, a car sheet (Formula 1 circuits on the front), showing the driver Jack Owens.</div>
+
+<h3 id="street-drivers">The drivers</h3>
+<p>Ten special drivers take part in the street races. When a player chooses a particular car, they also get the matching driver sheet. It shows the car's characteristics and the special abilities the player benefits from during the game.</p>
+
+<h3 id="street-cars">The cars</h3>
+<p>Each driver has a personal car with special characteristics. The cars run on hard tires (see <a href="#tires">Optional rules</a>). There are no soft tires or rain tires.</p>
+<p>All cars have nitro injection, which allows sudden bursts of acceleration. Once per lap, a driver can use their nitro after rolling the gear die. This gives a movement bonus equal to their current gear (1 space in 1st gear, 2 spaces in 2nd gear, and so on). This bonus must be used in full.</p>
+<p>The player then places a damage marker on the space provided for it on the driver sheet.</p>
+
+<h3 id="street-track">The track</h3>
+<p>The circuit does have pits, but they are not used in street races. They only come into play when the circuit is raced with classic Formula 1 cars, at your own risk, of course! The circuit also has special features that affect the race.</p>
+<p>The goal, of course, is still to be the first to cross the finish line!</p>
+
+<h4 id="engines-roar">The engines roar…</h4>
+<p>The residents do not love the noise of the cars and make that known. Now and then a hot-tempered troublemaker decides to shoot at the cars passing his window. The drivers of all cars that end their move in this area must roll the black die and check the following table:</p>
+<div class="scroll"><table>
+  <tr><th>Black die</th><th>Result</th></tr>
+  <tr><td>1–15</td><td>Too late: the shot misses.</td></tr>
+  <tr><td>16–18</td><td>Grazing shot: the car loses 1 Tires WP.</td></tr>
+  <tr><td>19</td><td>Not bad: the car loses 1 Body WP.</td></tr>
+  <tr><td>20</td><td>Direct hit: the car loses 1 Engine WP.</td></tr>
+</table></div>
+<div class="diagram">The section of track in front of the shooter's building.</div>
+
+<h4 id="danger-zone">The danger zone</h4>
+<p>The danger zone is the section of track that is in particularly bad condition and is therefore feared by all drivers. All black spaces are treated like spaces with a damage marker (see <a href="#debris">Damage and suspension</a> in the long version of the rules).</p>
+<div class="diagram">Damaged spaces in the danger zone.</div>
+
+<h4 id="police">The police station</h4>
+<p>There is a speed limit throughout the city, but nothing beats racing past the police station. Whenever a driver crosses this line, their speed is noted (that is, the number shown on their gear die, multiplied by 10). Once all drivers have crossed this line, the one with the highest speed wins 2 WP, which they can distribute however they like among the six categories of their car. (A category may never go above its starting value.) In case of a tie, the bonus goes to whichever of the tied drivers passed the police station first.</p>
+<div class="diagram">The line in front of the police station.</div>
+
+<h4 id="tunnel">Tunnel</h4>
+<p>The spaces under the tunnel cannot be driven on. When a car leaves a space marked with a tunnel symbol, it is placed on the other side of the tunnel on the space with the same number.</p>
+<div class="diagram">A car on space 2 continues its move from space 2 on the other side.</div>
+
+<h4 id="checkpoint">Checkpoint!</h4>
+<p>If several laps are to be raced on this circuit, each car gets back its full number of Tires WP after crossing the finish line, plus 2 WP that it can distribute however it likes among the other categories. (No category may go above its starting value.)</p>
+
+<h3 id="drivers">Driver profiles</h3>
+
+<div class="driver">
+  <h4>Li Tsu Sin</h4>
+  <div class="stats"><div>Tires<b>7</b></div><div>Brakes<b>3</b></div><div>Gearbox<b>2</b></div><div>Body<b>2</b></div><div>Engine<b>3</b></div><div>Suspension<b>3</b></div></div>
+  <p class="ability"><b>So sweet!</b> Each time a driver overtakes her, he moves 1 space less, because he is busy looking at the beauty.</p>
+</div>
+
+<div class="driver">
+  <h4>Jack Owens</h4>
+  <div class="stats"><div>Tires<b>9</b></div><div>Brakes<b>2</b></div><div>Gearbox<b>2</b></div><div>Body<b>2</b></div><div>Engine<b>3</b></div><div>Suspension<b>2</b></div></div>
+  <p class="ability"><b>Drift pro:</b> In every curve, he can adjust his move by one space more or less, because he has mastered skidding and sliding. Each time he uses this ability, he loses 1 Tires WP.</p>
+</div>
+
+<div class="driver">
+  <h4>Julien "Frogger" Marcellin</h4>
+  <div class="stats"><div>Tires<b>8</b></div><div>Brakes<b>4</b></div><div>Gearbox<b>2</b></div><div>Body<b>2</b></div><div>Engine<b>3</b></div><div>Suspension<b>2</b></div></div>
+  <p class="ability"><b>Weather frog:</b> Each time the black die is rolled to determine the weather (including the first weather roll at the start of the game), he may roll the die again. The second result applies. If it rains, he only slides one space further at each stop in a curve (instead of three spaces).</p>
+</div>
+
+<div class="driver">
+  <h4>Jenny Slivers</h4>
+  <div class="stats"><div>Tires<b>4</b></div><div>Brakes<b>6</b></div><div>Gearbox<b>2</b></div><div>Body<b>3</b></div><div>Engine<b>3</b></div><div>Suspension<b>2</b></div></div>
+  <p class="ability"><b>Experienced mechanic:</b> Each time she crosses the finish line, she gets back 4 WP instead of only 2. (No category may go above its starting value.)</p>
+</div>
+
+<div class="driver">
+  <h4>Derek Manson</h4>
+  <div class="stats"><div>Tires<b>6</b></div><div>Brakes<b>3</b></div><div>Gearbox<b>2</b></div><div>Body<b>4</b></div><div>Engine<b>3</b></div><div>Suspension<b>3</b></div></div>
+  <p class="ability"><b>Aggressive:</b> Each time he is involved in a collision, his opponent rolls the black die twice instead of once. (With each roll, the opponent can lose 1 Body WP.)</p>
+</div>
+
+<div class="driver">
+  <h4>Diane Montfort</h4>
+  <div class="stats"><div>Tires<b>6</b></div><div>Brakes<b>4</b></div><div>Gearbox<b>2</b></div><div>Body<b>3</b></div><div>Engine<b>3</b></div><div>Suspension<b>3</b></div></div>
+  <p class="ability"><b>Queue jumper:</b> When positions are tied, Diane always moves first, even if the other driver is faster and/or further on the inside. She also wins every tie when the starting position is determined with the black die.</p>
+</div>
+
+<div class="driver">
+  <h4>Stanley Washington</h4>
+  <div class="stats"><div>Tires<b>7</b></div><div>Brakes<b>2</b></div><div>Gearbox<b>3</b></div><div>Body<b>2</b></div><div>Engine<b>3</b></div><div>Suspension<b>3</b></div></div>
+  <p class="ability"><b>Car radio:</b> Once per game, Stanley decides the music on his car radio is too bad and throws it out of the window at a car on an adjacent space. That car loses 1 WP in a category determined by a roll of the black die:</p>
+  <table>
+    <tr><th>Black die</th><th>WP lost</th></tr>
+    <tr><td>1–4</td><td>Tires</td></tr>
+    <tr><td>5–7</td><td>Brakes</td></tr>
+    <tr><td>8–10</td><td>Gearbox</td></tr>
+    <tr><td>11–13</td><td>Body</td></tr>
+    <tr><td>14–17</td><td>Engine</td></tr>
+    <tr><td>18–20</td><td>Suspension</td></tr>
+  </table>
+  <p>A damage marker is placed on this ability's symbol to show that he has used it.</p>
+</div>
+
+<div class="driver">
+  <h4>Dimitri Tzarof</h4>
+  <div class="stats"><div>Tires<b>5</b></div><div>Brakes<b>4</b></div><div>Gearbox<b>3</b></div><div>Body<b>3</b></div><div>Engine<b>3</b></div><div>Suspension<b>4</b></div></div>
+  <p class="ability"><b>Little genius:</b> His car's characteristics are exceptional, and the engine is particularly tough. On engine damage, he only loses 1 Engine WP if he rolls 1 to 3 (1 or 2 in the rain).</p>
+</div>
+
+<div class="driver">
+  <h4>Temana Matahi</h4>
+  <div class="stats"><div>Tires<b>6</b></div><div>Brakes<b>3</b></div><div>Gearbox<b>3</b></div><div>Body<b>3</b></div><div>Engine<b>3</b></div><div>Suspension<b>3</b></div></div>
+  <p class="ability"><b>Junk box:</b> Once per lap, he can place a damage marker on the space he is leaving. A damage marker is placed on this ability's symbol to show that he has used it. Also, when he drives onto a space with a damage marker, he only loses 1 Suspension WP if he rolls a 1 or 2.</p>
+</div>
+
+<div class="driver">
+  <h4>Montoya Cadena</h4>
+  <div class="stats"><div>Tires<b>5</b></div><div>Brakes<b>5</b></div><div>Gearbox<b>3</b></div><div>Body<b>2</b></div><div>Engine<b>3</b></div><div>Suspension<b>2</b></div></div>
+  <p class="ability"><b>Better nitro:</b> If he wishes, he gets a bonus of 3 extra spaces each time he uses his nitro injection.</p>
+</div>
+</section>
+
+<footer>
+  <p>English translation of the German Formula D rulebook (German translation: Birgit Irgang). Diagrams from the original are omitted and described in short notes. The basic rules, which the original says to play first, were not part of the scan.</p>
+</footer>
+</main>
+<a class="totop" href="#top" aria-label="Back to top">↑</a>
+</body>
+</html>
